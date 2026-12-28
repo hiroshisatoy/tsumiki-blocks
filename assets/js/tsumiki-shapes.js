@@ -14,10 +14,12 @@
 	var SHAPES = [
 		{ id: 'square', label: '立方体', short: '□', unitsW: 1, unitsH: 1 },
 		{ id: 'rect-h', label: '直方体（横）', short: '▭', unitsW: 2, unitsH: 1 },
-		{ id: 'rect-v', label: '柱（縦）', short: '▯', unitsW: 1, unitsH: 2 },
-		{ id: 'long-bar', label: '長い板', short: '━', unitsW: 3, unitsH: 1 },
+		{ id: 'rect-v', label: '直方体（縦）', short: '▯', unitsW: 1, unitsH: 2 },
+		{ id: 'long-bar', label: '長い板（横）', short: '━', unitsW: 3, unitsH: 1 },
+		{ id: 'long-pillar', label: '長い柱（縦）', short: '┃', unitsW: 1, unitsH: 3 },
 		{ id: 'triangle', label: '三角（屋根）', short: '△', unitsW: 2, unitsH: 1 },
-		{ id: 'right-triangle', label: '直角三角', short: '⊿', unitsW: 1, unitsH: 1 },
+		{ id: 'right-triangle-left', label: '直角三角（左）', short: '◢', unitsW: 1, unitsH: 1 },
+		{ id: 'right-triangle-right', label: '直角三角（右）', short: '◣', unitsW: 1, unitsH: 1 },
 		{ id: 'circle', label: '円柱（丸）', short: '●', unitsW: 1, unitsH: 1 },
 		{ id: 'semicircle', label: '半円（ドーム）', short: '◠', unitsW: 2, unitsH: 1 },
 		{ id: 'arch', label: 'アーチ（門）', short: '∩', unitsW: 2, unitsH: 1 },
@@ -42,14 +44,9 @@
 	];
 
 	/**
-	 * 大きさプリセット（1ユニットあたりのピクセル数）
+	 * 積み木の基尺（1ユニットあたりの固定サイズ px）
 	 */
-	var SIZES = [
-		{ id: 's', label: 'S（小）', px: 36 },
-		{ id: 'm', label: 'M（中）', px: 56 },
-		{ id: 'l', label: 'L（大）', px: 76 },
-		{ id: 'xl', label: 'XL（特大）', px: 96 },
-	];
+	var BASE_UNIT_PX = 56;
 
 	/**
 	 * 質感（テクスチャ）プリセット
@@ -85,25 +82,22 @@
 					'tsumiki-blocks/row',
 					{ justify: 'center', gap: 0 },
 					[
-						[ 'tsumiki-blocks/piece', { shape: 'triangle', color: '#E2554B', unitPx: 60, widthMultiplier: 1.5 } ],
+						[ 'tsumiki-blocks/piece', { shape: 'triangle', color: '#E2554B' } ],
 					],
 				],
 				[
 					'tsumiki-blocks/row',
 					{ justify: 'center', gap: 0 },
 					[
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#F3DFC1', unitPx: 60 } ],
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#5AC2DC', unitPx: 60, texture: 'acrylic', label: '窓' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#F3DFC1', unitPx: 60 } ],
+						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#F3DFC1' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#5AC2DC', texture: 'acrylic', label: '窓' } ],
 					],
 				],
 				[
 					'tsumiki-blocks/row',
 					{ justify: 'center', gap: 0 },
 					[
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#E8B87D', unitPx: 60 } ],
-						[ 'tsumiki-blocks/piece', { shape: 'arch', color: '#9C6B49', unitPx: 60, widthMultiplier: 0.5 } ],
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#E8B87D', unitPx: 60 } ],
+						[ 'tsumiki-blocks/piece', { shape: 'arch', color: '#E8B87D' } ],
 					],
 				],
 			],
@@ -114,36 +108,37 @@
 			template: [
 				[
 					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 56 },
+					{ justify: 'center', gap: 0 },
 					[
-						[ 'tsumiki-blocks/piece', { shape: 'triangle', color: '#3D84C6', unitPx: 48, widthMultiplier: 0.5 } ],
-						[ 'tsumiki-blocks/piece', { shape: 'triangle', color: '#E2554B', unitPx: 48, widthMultiplier: 0.75 } ],
-						[ 'tsumiki-blocks/piece', { shape: 'triangle', color: '#3D84C6', unitPx: 48, widthMultiplier: 0.5 } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 8 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#F3DFC1', unitPx: 48 } ],
-						[ 'tsumiki-blocks/piece', { shape: 'semicircle', color: '#F2C94C', unitPx: 48 } ],
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#F3DFC1', unitPx: 48 } ],
+						[ 'tsumiki-blocks/piece', { shape: 'right-triangle-left', color: '#3D84C6' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'triangle', color: '#E2554B' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'right-triangle-right', color: '#3D84C6' } ],
 					],
 				],
 				[
 					'tsumiki-blocks/row',
 					{ justify: 'center', gap: 0 },
 					[
-						[ 'tsumiki-blocks/piece', { shape: 'long-bar', color: '#E8B87D', unitPx: 48, widthMultiplier: 1.5 } ],
+						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#F3DFC1' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'semicircle', color: '#F2C94C' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#F3DFC1' } ],
 					],
 				],
 				[
 					'tsumiki-blocks/row',
 					{ justify: 'center', gap: 0 },
 					[
-						[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#F3DFC1', unitPx: 48 } ],
-						[ 'tsumiki-blocks/piece', { shape: 'arch', color: '#E8B87D', unitPx: 48, widthMultiplier: 1.25 } ],
-						[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#F3DFC1', unitPx: 48 } ],
+						[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#E8B87D' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#E8B87D' } ],
+					],
+				],
+				[
+					'tsumiki-blocks/row',
+					{ justify: 'center', gap: 0 },
+					[
+						[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#F3DFC1' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'arch', color: '#E8B87D' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#F3DFC1' } ],
 					],
 				],
 			],
@@ -154,28 +149,28 @@
 			template: [
 				[
 					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 24 },
+					{ justify: 'center', gap: 56 },
 					[
-						[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#F2C94C', unitPx: 44 } ],
-						[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#E2554B', unitPx: 44 } ],
+						[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#F2C94C' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#E2554B' } ],
 					],
 				],
 				[
 					'tsumiki-blocks/row',
 					{ justify: 'center', gap: 0 },
 					[
-						[ 'tsumiki-blocks/piece', { shape: 'right-triangle', color: '#4EA865', unitPx: 52, rotation: 270 } ],
-						[ 'tsumiki-blocks/piece', { shape: 'long-bar', color: '#E8B87D', unitPx: 52 } ],
-						[ 'tsumiki-blocks/piece', { shape: 'right-triangle', color: '#4EA865', unitPx: 52, rotation: 0 } ],
+						[ 'tsumiki-blocks/piece', { shape: 'right-triangle-left', color: '#4EA865' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#E8B87D' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'right-triangle-right', color: '#4EA865' } ],
 					],
 				],
 				[
 					'tsumiki-blocks/row',
 					{ justify: 'center', gap: 0 },
 					[
-						[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#3D84C6', unitPx: 52, widthMultiplier: 0.75 } ],
-						[ 'tsumiki-blocks/piece', { shape: 'arch', color: '#F3DFC1', unitPx: 52 } ],
-						[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#3D84C6', unitPx: 52, widthMultiplier: 0.75 } ],
+						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#3D84C6' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'arch', color: '#F3DFC1' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#3D84C6' } ],
 					],
 				],
 			],
@@ -188,38 +183,187 @@
 					'tsumiki-blocks/row',
 					{ justify: 'center', gap: 0 },
 					[
-						[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#F2C94C', unitPx: 44 } ],
+						[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#F2C94C' } ],
 					],
 				],
 				[
 					'tsumiki-blocks/row',
 					{ justify: 'center', gap: 0 },
 					[
-						[ 'tsumiki-blocks/piece', { shape: 'triangle', color: '#EB7EA6', unitPx: 44 } ],
+						[ 'tsumiki-blocks/piece', { shape: 'triangle', color: '#EB7EA6' } ],
 					],
 				],
 				[
 					'tsumiki-blocks/row',
 					{ justify: 'center', gap: 0 },
 					[
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#5AC2DC', unitPx: 52, label: 'W' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#8E6CC4', unitPx: 52, label: 'P' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#5AC2DC', label: 'W' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#8E6CC4', label: 'P' } ],
 					],
 				],
 				[
 					'tsumiki-blocks/row',
 					{ justify: 'center', gap: 0 },
 					[
-						[ 'tsumiki-blocks/piece', { shape: 'long-bar', color: '#F28D35', unitPx: 52 } ],
+						[ 'tsumiki-blocks/piece', { shape: 'long-bar', color: '#F28D35' } ],
 					],
 				],
 				[
 					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 12 },
+					{ justify: 'center', gap: 0 },
 					[
-						[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#4EA865', unitPx: 48 } ],
-						[ 'tsumiki-blocks/piece', { shape: 'arch', color: '#E2554B', unitPx: 48 } ],
-						[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#4EA865', unitPx: 48 } ],
+						[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#4EA865' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'arch', color: '#E2554B' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#4EA865' } ],
+					],
+				],
+			],
+		},
+		robot: {
+			label: '🤖 積み木ロボット',
+			description: 'ドーム頭とクリアパーツが可愛いロボット',
+			template: [
+				[
+					'tsumiki-blocks/row',
+					{ justify: 'center', gap: 0 },
+					[
+						[ 'tsumiki-blocks/piece', { shape: 'semicircle', color: '#F2C94C' } ],
+					],
+				],
+				[
+					'tsumiki-blocks/row',
+					{ justify: 'center', gap: 0 },
+					[
+						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#5AC2DC', texture: 'acrylic', label: '◉' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#5AC2DC', texture: 'acrylic', label: '◉' } ],
+					],
+				],
+				[
+					'tsumiki-blocks/row',
+					{ justify: 'center', gap: 0 },
+					[
+						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#3D84C6' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#E2554B', label: '★' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#3D84C6' } ],
+					],
+				],
+				[
+					'tsumiki-blocks/row',
+					{ justify: 'center', gap: 56 },
+					[
+						[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#8D99AE' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#8D99AE' } ],
+					],
+				],
+			],
+		},
+		train: {
+			label: '🚂 きかんしゃ',
+			description: '円柱の車輪で走るカラフルな機関車',
+			template: [
+				[
+					'tsumiki-blocks/row',
+					{ justify: 'center', gap: 0, offsetX: -56 },
+					[
+						[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#F3DFC1', texture: 'pastel' } ],
+					],
+				],
+				[
+					'tsumiki-blocks/row',
+					{ justify: 'center', gap: 56 },
+					[
+						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#8D99AE' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#5AC2DC', texture: 'acrylic', label: '窓' } ],
+					],
+				],
+				[
+					'tsumiki-blocks/row',
+					{ justify: 'center', gap: 0 },
+					[
+						[ 'tsumiki-blocks/piece', { shape: 'right-triangle-left', color: '#F2C94C' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'long-bar', color: '#E2554B' } ],
+					],
+				],
+				[
+					'tsumiki-blocks/row',
+					{ justify: 'center', gap: 28 },
+					[
+						[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#9C6B49' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#9C6B49' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#9C6B49' } ],
+					],
+				],
+			],
+		},
+		torii: {
+			label: '⛩️ 鳥居',
+			description: '長い柱を活かした和風の鳥居',
+			template: [
+				[
+					'tsumiki-blocks/row',
+					{ justify: 'center', gap: 0 },
+					[
+						[ 'tsumiki-blocks/piece', { shape: 'long-bar', color: '#E2554B' } ],
+					],
+				],
+				[
+					'tsumiki-blocks/row',
+					{ justify: 'center', gap: 0 },
+					[
+						[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#E2554B' } ],
+					],
+				],
+				[
+					'tsumiki-blocks/row',
+					{ justify: 'center', gap: 56 },
+					[
+						[ 'tsumiki-blocks/piece', { shape: 'long-pillar', color: '#E2554B' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'long-pillar', color: '#E2554B' } ],
+					],
+				],
+			],
+		},
+		tree: {
+			label: '🎄 クリスマスツリー',
+			description: '三角とスロープで作るツリーの積み木',
+			template: [
+				[
+					'tsumiki-blocks/row',
+					{ justify: 'center', gap: 0 },
+					[
+						[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#F2C94C', label: '★' } ],
+					],
+				],
+				[
+					'tsumiki-blocks/row',
+					{ justify: 'center', gap: 0 },
+					[
+						[ 'tsumiki-blocks/piece', { shape: 'triangle', color: '#4EA865' } ],
+					],
+				],
+				[
+					'tsumiki-blocks/row',
+					{ justify: 'center', gap: 0 },
+					[
+						[ 'tsumiki-blocks/piece', { shape: 'right-triangle-left', color: '#4EA865' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#4EA865', label: '●' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'right-triangle-right', color: '#4EA865' } ],
+					],
+				],
+				[
+					'tsumiki-blocks/row',
+					{ justify: 'center', gap: 0 },
+					[
+						[ 'tsumiki-blocks/piece', { shape: 'right-triangle-left', color: '#4EA865' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#4EA865', label: '✦' } ],
+						[ 'tsumiki-blocks/piece', { shape: 'right-triangle-right', color: '#4EA865' } ],
+					],
+				],
+				[
+					'tsumiki-blocks/row',
+					{ justify: 'center', gap: 0 },
+					[
+						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#9C6B49' } ],
 					],
 				],
 			],
@@ -232,7 +376,7 @@
 					'tsumiki-blocks/row',
 					{ justify: 'center', gap: 2 },
 					[
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#E8B87D', unitPx: 56 } ],
+						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#E8B87D' } ],
 					],
 				],
 			],
@@ -303,7 +447,7 @@
 		var nodes = [];
 
 		// 1. 本体・ハイライト・影
-		if ( shapeId === 'square' || shapeId === 'rect-h' || shapeId === 'rect-v' || shapeId === 'long-bar' ) {
+		if ( shapeId === 'square' || shapeId === 'rect-h' || shapeId === 'rect-v' || shapeId === 'long-bar' || shapeId === 'long-pillar' ) {
 			nodes.push(
 				el( 'rect', {
 					key: 'body',
@@ -425,7 +569,57 @@
 					} )
 				);
 			}
-		} else if ( shapeId === 'right-triangle' ) {
+		} else if ( shapeId === 'right-triangle-left' ) {
+			var rtlPath =
+				'M ' + ( w - pad ) + ' ' + pad +
+				' L ' + ( w - pad ) + ' ' + ( h - pad ) +
+				' L ' + pad + ' ' + ( h - pad ) + ' Z';
+			nodes.push(
+				el( 'path', {
+					key: 'body',
+					d: rtlPath,
+					fill: baseFill,
+					fillOpacity: fillOpacity,
+					stroke: strokeColor,
+					strokeWidth: 1.5,
+					strokeLinejoin: 'round',
+				} )
+			);
+			nodes.push(
+				el( 'path', {
+					key: 'hi',
+					d: 'M ' + ( w - pad - 4 ) + ' ' + ( pad + 5 ) + ' L ' + ( pad + 5 ) + ' ' + ( h - pad - 4 ),
+					stroke: highlightColor,
+					strokeWidth: 3,
+					strokeLinecap: 'round',
+					fill: 'none',
+				} )
+			);
+			nodes.push(
+				el( 'path', {
+					key: 'sh',
+					d: 'M ' + ( pad + 6 ) + ' ' + ( h - pad - 2.5 ) + ' L ' + ( w - pad - 4 ) + ' ' + ( h - pad - 2.5 ),
+					stroke: shadowColor,
+					strokeWidth: 3,
+					strokeLinecap: 'round',
+					fill: 'none',
+				} )
+			);
+			if ( isWood ) {
+				nodes.push(
+					el( 'path', {
+						key: 'grain-1',
+						d: 'M ' + ( w * 0.36 ).toFixed( 1 ) + ' ' + ( h * 0.72 ).toFixed( 1 ) +
+							' Q ' + ( w * 0.65 ).toFixed( 1 ) + ' ' + ( h * 0.69 ).toFixed( 1 ) +
+							' ' + ( w - pad - 5 ) + ' ' + ( h * 0.72 ).toFixed( 1 ),
+						stroke: grainColor,
+						strokeOpacity: 0.35,
+						strokeWidth: 1.2,
+						fill: 'none',
+					} )
+				);
+			}
+		} else if ( shapeId === 'right-triangle-right' || shapeId === 'right-triangle' ) {
 			var rtPath =
 				'M ' + pad + ' ' + pad +
 				' L ' + ( w - pad ) + ' ' + ( h - pad ) +
@@ -666,44 +860,30 @@
 		var shapeId = attrs.shape || 'square';
 		var color = attrs.color || '#E8B87D';
 		var texture = attrs.texture || 'wood';
-		var unitPx = Number( attrs.unitPx ) || 56;
-		var widthMult = Number( attrs.widthMultiplier ) || 1;
-		var rotation = ( ( Number( attrs.rotation ) || 0 ) % 360 + 360 ) % 360;
 		var label = attrs.label || '';
 
 		var meta = getShapeMeta( shapeId );
-		var rawW = Math.round( meta.unitsW * unitPx * widthMult );
-		var rawH = Math.round( meta.unitsH * unitPx );
+		var outW = Math.round( meta.unitsW * BASE_UNIT_PX );
+		var outH = Math.round( meta.unitsH * BASE_UNIT_PX );
 
-		// 90°または270°回転時は外枠の幅・高さを入れ替える
-		var isRotatedQuarter = rotation === 90 || rotation === 270;
-		var outW = isRotatedQuarter ? rawH : rawW;
-		var outH = isRotatedQuarter ? rawW : rawH;
+		var shapeChildren = buildShapeElements( el, shapeId, outW, outH, color, texture );
+		var svgChildren = [ el( 'g', { key: 'shape' }, shapeChildren ) ];
 
-		var transform = '';
-		if ( rotation === 90 ) {
-			transform = 'translate(' + outW + ', 0) rotate(90)';
-		} else if ( rotation === 180 ) {
-			transform = 'translate(' + outW + ', ' + outH + ') rotate(180)';
-		} else if ( rotation === 270 ) {
-			transform = 'translate(0, ' + outH + ') rotate(270)';
-		}
-
-		var shapeChildren = buildShapeElements( el, shapeId, rawW, rawH, color, texture );
-		var innerGroup = transform
-			? el( 'g', { transform: transform }, shapeChildren )
-			: el( 'g', null, shapeChildren );
-
-		var svgChildren = [ innerGroup ];
-
-		// 焼き印・ラベル（任意）は回転の影響を受けずに読みやすい向きで中央に配置
+		// 焼き印・ラベル（任意）
 		if ( label ) {
+			var labelX = outW / 2;
 			var labelY = outH / 2;
-			if ( shapeId === 'triangle' && rotation === 0 ) {
+			if ( shapeId === 'triangle' ) {
 				labelY = outH * 0.68;
-			} else if ( shapeId === 'semicircle' && rotation === 0 ) {
+			} else if ( shapeId === 'right-triangle-left' ) {
+				labelX = outW * 0.64;
+				labelY = outH * 0.68;
+			} else if ( shapeId === 'right-triangle-right' || shapeId === 'right-triangle' ) {
+				labelX = outW * 0.36;
+				labelY = outH * 0.68;
+			} else if ( shapeId === 'semicircle' ) {
 				labelY = outH * 0.65;
-			} else if ( shapeId === 'arch' && rotation === 0 ) {
+			} else if ( shapeId === 'arch' ) {
 				labelY = outH * 0.27;
 			}
 			var fontSize = Math.max( 11, Math.min( 26, Math.round( Math.min( outW, outH ) * 0.34 ) ) );
@@ -712,7 +892,7 @@
 					'text',
 					{
 						key: 'label',
-						x: ( outW / 2 ).toFixed( 1 ),
+						x: labelX.toFixed( 1 ),
 						y: labelY.toFixed( 1 ),
 						textAnchor: 'middle',
 						dominantBaseline: 'central',
@@ -733,6 +913,12 @@
 				width: outW,
 				height: outH,
 				viewBox: '0 0 ' + outW + ' ' + outH,
+				preserveAspectRatio: 'xMidYMid meet',
+				style: {
+					width: outW + 'px',
+					height: outH + 'px',
+					aspectRatio: outW + ' / ' + outH,
+				},
 				role: 'img',
 				'aria-label': meta.label + ( label ? '（' + label + '）' : '' ),
 				xmlns: 'http://www.w3.org/2000/svg',
@@ -774,9 +960,9 @@
 	}
 
 	window.TsumikiBlocksLib = {
+		BASE_UNIT_PX: BASE_UNIT_PX,
 		SHAPES: SHAPES,
 		PALETTE: PALETTE,
-		SIZES: SIZES,
 		TEXTURES: TEXTURES,
 		STAGE_THEMES: STAGE_THEMES,
 		PRESETS: PRESETS,

@@ -26,8 +26,8 @@
 
 	var ALLOWED_BLOCKS = [ 'tsumiki-blocks/piece' ];
 	var DEFAULT_TEMPLATE = [
-		[ 'tsumiki-blocks/piece', { shape: 'square', color: '#E8B87D', unitPx: 56 } ],
-		[ 'tsumiki-blocks/piece', { shape: 'square', color: '#E2554B', unitPx: 56 } ],
+		[ 'tsumiki-blocks/piece', { shape: 'square', color: '#E8B87D' } ],
+		[ 'tsumiki-blocks/piece', { shape: 'square', color: '#E2554B' } ],
 	];
 
 	function buildRowStyle( attributes ) {

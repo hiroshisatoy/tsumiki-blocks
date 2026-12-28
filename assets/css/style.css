@@ -38,6 +38,7 @@
 	align-items: center;
 	justify-content: flex-end;
 	min-height: 120px;
+	overflow-x: auto;
 	position: relative;
 	z-index: 2;
 }
@@ -178,6 +179,7 @@
    ========================================================================== */
 .tsumiki-piece {
 	display: inline-flex;
+	flex: 0 0 auto;
 	align-items: flex-end;
 	justify-content: center;
 	line-height: 0;
@@ -193,6 +195,9 @@
 
 .tsumiki-piece__svg {
 	display: block;
+	flex-shrink: 0;
+	max-width: none !important;
+	max-height: none !important;
 	overflow: visible;
 	filter: drop-shadow(0 3px 3px rgba(45, 28, 12, 0.22));
 	transition: filter 0.2s ease;
@@ -237,8 +242,5 @@
 	.tsumiki-stage__controls {
 		margin-left: -12px;
 		margin-right: -12px;
-	}
-	.tsumiki-row {
-		flex-wrap: wrap;
 	}
 }

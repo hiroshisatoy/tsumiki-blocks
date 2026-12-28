@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Tsumiki Blocks（積み木ブロック）
  * Plugin URI:        https://github.com/hiroshisatoy/tsumiki-blocks
- * Description:       WordPressのブロックエディタで「積み木遊び」ができる、遊び心あふれるネタ＆学習用プラグインです。いろいろな形・色・大きさの積み木を並べて積み重ねて、おうちやお城を作れます。
+ * Description:       WordPressのブロックエディタで「積み木遊び」ができる、遊び心あふれるネタ＆学習用プラグインです。いろいろな形・色の積み木を並べて積み重ねて、おうちやお城を作れます。
  * Version:           1.0.0
  * Requires at least: 6.2
  * Requires PHP:      7.4

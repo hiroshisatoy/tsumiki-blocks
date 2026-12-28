@@ -26,6 +26,8 @@
 }
 
 .editor-styles-wrapper .tsumiki-piece {
+	flex: 0 0 auto;
+	width: fit-content;
 	margin-left: 0 !important;
 	margin-right: 0 !important;
 }

@@ -1,15 +1,15 @@
 {
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
-		"title": "Tsumiki Blocks（積み木ブロック）デモ",
-		"description": "WordPressのブロックエディタで積み木遊びができるプラグインをブラウザ上でそのまま体験できます。",
+		"title": "Tsumiki Blocks（積み木ブロック）サンプルギャラリー",
+		"description": "WordPressのブロックエディタで積み木遊びができるプラグインを、8種類のサンプル作品入りギャラリーですぐに体験できます。",
 		"author": "hiroshisatoy"
 	},
 	"preferredVersions": {
 		"php": "8.3",
 		"wp": "latest"
 	},
-	"landingPage": "/wp-admin/post-new.php",
+	"landingPage": "/",
 	"login": true,
 	"steps": [
 		{
@@ -28,6 +28,10 @@
 				"blogname": "Tsumiki Blocks Playground",
 				"blogdescription": "WordPressブロックで積み木遊び！"
 			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; $sample_file = WP_PLUGIN_DIR . '/tsumiki-blocks/demo/sample-content.html'; if ( file_exists( $sample_file ) ) { $content = file_get_contents( $sample_file ); $page_id = wp_insert_post( array( 'post_title' => '🧱 積み木ブロック ギャラリー', 'post_name' => 'tsumiki-gallery', 'post_content' => wp_slash( $content ), 'post_status' => 'publish', 'post_type' => 'page' ) ); if ( $page_id && ! is_wp_error( $page_id ) ) { update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $page_id ); } } ?>"
 		}
 	]
 }

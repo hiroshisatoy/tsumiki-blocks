@@ -24,7 +24,7 @@ jobs:
       - name: Build distributable plugin ZIP
         run: |
           mkdir -p /tmp/playground-build/tsumiki-blocks
-          cp -r tsumiki-blocks.php readme.txt README.md assets blocks /tmp/playground-build/tsumiki-blocks/
+          cp -r tsumiki-blocks.php readme.txt README.md assets blocks demo /tmp/playground-build/tsumiki-blocks/
           cd /tmp/playground-build
           zip -r /tmp/tsumiki-blocks.zip tsumiki-blocks -x '*.DS_Store'
 
