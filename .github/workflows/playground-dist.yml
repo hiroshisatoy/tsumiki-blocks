@@ -1,0 +1,40 @@
+name: Update Playground ZIP Artifact
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'README.md'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-playground-zip:
+    name: Build ZIP for WordPress Playground
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Build distributable plugin ZIP
+        run: |
+          mkdir -p /tmp/playground-build/tsumiki-blocks
+          cp -r tsumiki-blocks.php readme.txt README.md assets blocks /tmp/playground-build/tsumiki-blocks/
+          cd /tmp/playground-build
+          zip -r /tmp/tsumiki-blocks.zip tsumiki-blocks -x '*.DS_Store'
+
+      - name: Push ZIP to playground-dist branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan playground-dist
+          git rm -rf . >/dev/null 2>&1 || true
+          cp /tmp/tsumiki-blocks.zip ./tsumiki-blocks.zip
+          git add tsumiki-blocks.zip
+          git commit -m "Update tsumiki-blocks.zip for WordPress Playground (${GITHUB_SHA::7})"
+          git push -f origin playground-dist

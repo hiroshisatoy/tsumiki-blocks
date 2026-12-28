@@ -15,15 +15,11 @@
 		{
 			"step": "installPlugin",
 			"pluginData": {
-				"resource": "git:directory",
-				"url": "https://github.com/hiroshisatoy/tsumiki-blocks",
-				"ref": "main",
-				"refType": "branch",
-				"path": ""
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/hiroshisatoy/tsumiki-blocks/playground-dist/tsumiki-blocks.zip"
 			},
 			"options": {
-				"activate": true,
-				"targetFolderName": "tsumiki-blocks"
+				"activate": true
 			}
 		},
 		{
