@@ -1,0 +1,37 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Tsumiki Blocks（積み木ブロック）デモ",
+		"description": "WordPressのブロックエディタで積み木遊びができるプラグインをブラウザ上でそのまま体験できます。",
+		"author": "hiroshisatoy"
+	},
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"landingPage": "/wp-admin/post-new.php",
+	"login": true,
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "git:directory",
+				"url": "https://github.com/hiroshisatoy/tsumiki-blocks",
+				"ref": "main",
+				"refType": "branch",
+				"path": ""
+			},
+			"options": {
+				"activate": true,
+				"targetFolderName": "tsumiki-blocks"
+			}
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Tsumiki Blocks Playground",
+				"blogdescription": "WordPressブロックで積み木遊び！"
+			}
+		}
+	]
+}

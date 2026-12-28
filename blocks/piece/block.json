@@ -1,0 +1,51 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tsumiki-blocks/piece",
+	"version": "1.0.0",
+	"title": "積み木ピース",
+	"category": "tsumiki-blocks",
+	"description": "立方体・直方体・三角・円柱・半円・アーチなど、色と大きさを選べる積み木ブロックです。",
+	"keywords": [ "積み木", "ピース", "ブロック", "tsumiki", "piece", "木" ],
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+		"shape": {
+			"type": "string",
+			"default": "square"
+		},
+		"color": {
+			"type": "string",
+			"default": "#E8B87D"
+		},
+		"texture": {
+			"type": "string",
+			"default": "wood"
+		},
+		"size": {
+			"type": "string",
+			"default": "m"
+		},
+		"unitPx": {
+			"type": "number",
+			"default": 56
+		},
+		"widthMultiplier": {
+			"type": "number",
+			"default": 1
+		},
+		"rotation": {
+			"type": "number",
+			"default": 0
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"editorScript": "tsumiki-blocks-piece-editor",
+	"editorStyle": "tsumiki-blocks-editor-style",
+	"style": "tsumiki-blocks-style",
+	"viewScript": "tsumiki-blocks-frontend"
+}

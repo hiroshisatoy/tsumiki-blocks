@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tsumiki-blocks/stage",
+	"version": "1.0.0",
+	"title": "積み木ステージ",
+	"category": "tsumiki-blocks",
+	"description": "積み木を並べて積み重ねるためのテーブル・プレイマット。お手本テンプレートや「崩す」ボタンも楽しめます。",
+	"keywords": [ "積み木", "つみき", "tsumiki", "blocks", "おもちゃ", "遊び" ],
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"theme": {
+			"type": "string",
+			"default": "wood-table"
+		},
+		"alignment": {
+			"type": "string",
+			"default": "center"
+		},
+		"rowGap": {
+			"type": "number",
+			"default": 0
+		},
+		"showCollapseButton": {
+			"type": "boolean",
+			"default": true
+		},
+		"stageTitle": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"editorScript": "tsumiki-blocks-stage-editor",
+	"editorStyle": "tsumiki-blocks-editor-style",
+	"style": "tsumiki-blocks-style",
+	"viewScript": "tsumiki-blocks-frontend"
+}

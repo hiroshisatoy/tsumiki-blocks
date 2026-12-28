@@ -1,0 +1,86 @@
+name: Build and Release Plugin
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'リリースタグ名（例: v1.0.0）'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Validate, Build ZIP & Publish Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Lint PHP, JS, and block.json
+        run: |
+          php -l tsumiki-blocks.php
+          node --check assets/js/tsumiki-shapes.js
+          node --check assets/js/frontend.js
+          node --check blocks/stage/index.js
+          node --check blocks/row/index.js
+          node --check blocks/piece/index.js
+          node -e "
+            const fs = require('fs');
+            for (const dir of ['stage', 'row', 'piece']) {
+              const json = JSON.parse(fs.readFileSync('blocks/' + dir + '/block.json', 'utf8'));
+              if (!json.name || !json.apiVersion) {
+                throw new Error('Invalid block.json in ' + dir);
+              }
+              console.log('Validated:', json.name);
+            }
+            JSON.parse(fs.readFileSync('blueprint.json', 'utf8'));
+            console.log('Validated: blueprint.json');
+          "
+
+      - name: Build distributable plugin ZIP
+        run: |
+          mkdir -p dist/tsumiki-blocks
+          cp -r tsumiki-blocks.php readme.txt README.md assets blocks dist/tsumiki-blocks/
+          cd dist
+          zip -r ../tsumiki-blocks.zip tsumiki-blocks -x '*.DS_Store'
+          cd ..
+          ls -lh tsumiki-blocks.zip
+
+      - name: Determine release tag
+        id: tag
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "name=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ steps.tag.outputs.name }}
+        run: |
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            gh release upload "$TAG_NAME" tsumiki-blocks.zip --clobber
+          else
+            gh release create "$TAG_NAME" tsumiki-blocks.zip \
+              --title "Tsumiki Blocks $TAG_NAME" \
+              --generate-notes
+          fi
