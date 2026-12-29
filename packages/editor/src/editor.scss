@@ -45,15 +45,19 @@
 	z-index: 40;
 }
 
-/* 配置モード・移動モード中の透明オーバーレイ（既存ブロックの上も確実にクリック可能） */
+/* 配置モード・移動モード中の透明オーバーレイ（56pxグリッドに1pxのズレなく一致） */
 .tsumiki-stage__overlay {
 	position: absolute;
 	inset: 0;
 	z-index: 30;
 	cursor: crosshair;
-	background: rgba(56, 88, 233, 0.04);
-	border: 2px dashed rgba(56, 88, 233, 0.45);
-	border-radius: 8px;
+	background-color: rgba(56, 88, 233, 0.03);
+	background-image:
+		linear-gradient(rgba(56, 88, 233, 0.16) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(56, 88, 233, 0.16) 1px, transparent 1px);
+	background-size: 56px 56px;
+	background-position: left bottom;
+	outline: 2px dashed rgba(56, 88, 233, 0.45);
 	box-sizing: border-box;
 }
 
@@ -61,12 +65,12 @@
 .tsumiki-stage__ghost-piece {
 	position: absolute;
 	pointer-events: none;
-	opacity: 0.78;
-	outline: 2.5px dashed #3858e9;
-	outline-offset: 2px;
-	border-radius: 6px;
+	opacity: 0.8;
+	outline: 2px dashed #3858e9;
+	outline-offset: -2px;
+	border-radius: 3px;
 	transition: left 0.07s ease-out, bottom 0.07s ease-out;
-	filter: drop-shadow(0 6px 12px rgba(56, 88, 233, 0.28));
+	filter: drop-shadow(0 6px 12px rgba(56, 88, 233, 0.25));
 }
 
 .tsumiki-stage__ghost-tag {

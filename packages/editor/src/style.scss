@@ -131,11 +131,16 @@
 
 .tsumiki-stage--theme-grid-mat {
 	background-color: #1f4d6e;
-	background-image:
-		linear-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px),
-		linear-gradient(90deg, rgba(255, 255, 255, 0.11) 1px, transparent 1px);
-	background-size: 28px 28px;
 	border: 1px solid #163952;
+}
+
+.tsumiki-stage--theme-grid-mat .tsumiki-stage__canvas {
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+	background-size: 56px 56px;
+	background-position: left bottom;
+	box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 .tsumiki-stage--theme-grid-mat .tsumiki-stage__floor {

@@ -251,8 +251,8 @@ function buildShapeElements(
 	const grainColor = adjustHexColor( baseFill, -24 );
 	const fillOpacity = isAcrylic ? 0.68 : 1;
 
-	const r = Math.min( 6, Math.min( w, h ) * 0.1 );
-	const pad = 1.5;
+	const r = Math.min( 3, Math.min( w, h ) * 0.06 );
+	const pad = 0.75;
 	const iw = w - pad * 2;
 	const ih = h - pad * 2;
 	const nodes: ReactNode[] = [];
