@@ -1,0 +1,28 @@
+{
+	"name": "tsumiki-blocks",
+	"version": "1.1.0",
+	"private": true,
+	"description": "WordPressのブロックエディタで積み木遊びができる、@wordpress/build採用のネタ＆学習用プラグイン",
+	"workspaces": [
+		"packages/*"
+	],
+	"scripts": {
+		"build": "wp-build",
+		"dev": "wp-build --watch"
+	},
+	"wpPlugin": {
+		"name": "tsumiki_blocks",
+		"scriptGlobal": "tsumikiBlocks",
+		"packageNamespace": "tsumiki-blocks",
+		"handlePrefix": "tsumiki-blocks"
+	},
+	"devDependencies": {
+		"@wordpress/block-editor": "latest",
+		"@wordpress/blocks": "latest",
+		"@wordpress/build": "^0.30.1",
+		"@wordpress/components": "latest",
+		"@wordpress/data": "latest",
+		"@wordpress/element": "latest",
+		"typescript": "^5.7.0"
+	}
+}

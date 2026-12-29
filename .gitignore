@@ -1,4 +1,8 @@
 .DS_Store
 dist/
+build/
+packages/*/build/
+packages/*/build-module/
+packages/*/build-style/
 *.zip
 node_modules/

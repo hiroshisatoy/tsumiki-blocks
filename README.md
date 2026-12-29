@@ -3,7 +3,7 @@
 [![WordPress Playground で今すぐ遊ぶ](https://img.shields.io/badge/WordPress_Playground-今すぐブラウザで遊ぶ-3858e9?style=for-the-badge&logo=wordpress&logoColor=white)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/hiroshisatoy/tsumiki-blocks/main/blueprint.json)
 
 WordPress のブロックエディタ（Gutenberg）で **「積み木遊び」** ができる、遊び心あふれるネタ＆学習用プラグインです。  
-**「WordPress のプラグイン作成・カスタムブロック開発ってこんなに面白い！」** を伝えるデモ・勉強会・ハンズオン用にもそのまま使えるように、**ビルドツール（npm / webpack）不要・コードを書き換えてリロードするだけで動く構成** で作っています。
+**「WordPress のプラグイン作成・カスタムブロック開発ってこんなに面白い！」** を伝えるデモ・勉強会・ハンズオン用として、WordPress の次世代ビルドツール **`@wordpress/build`（`wp-build`）** を採用した TypeScript / JSX / SCSS 構成で作っています。
 
 > 🚀 **ブラウザだけで今すぐ試す**：上のボタン（または [WordPress Playground を起動](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/hiroshisatoy/tsumiki-blocks/main/blueprint.json)）をクリックすると、プラグインが自動で有効化された状態の WordPress が立ち上がります。エディタの `＋` ボタンから **「積み木ステージ」** を追加して遊んでみてください！
 
@@ -57,27 +57,40 @@ WordPress のブロックエディタ（Gutenberg）で **「積み木遊び」*
 
 ---
 
-## 🛠️ ファイル構成と学習・改造ポイント
+## 🛠️ ファイル構成と学習・開発ガイド（`@wordpress/build` 採用）
 
-WordPress のモダンなブロック開発の基本がすべて詰まっています：
+WordPress の次世代ビルドツール **`@wordpress/build`（`wp-build` / Rolldown ベース）** を採用しています。  
+`npm run build` 一発で TypeScript / JSX / SCSS のビルドと **PHP 登録ファイル（`build/build.php`）の自動生成** を行えます。
+
+```bash
+npm install
+npm run dev    # ウォッチビルド（変更を即反映）
+npm run build  # 本番ビルド（build/ を生成）
+```
 
 ```text
 tsumiki-blocks/
-├── tsumiki-blocks.php       # プラグイン本体（カスタムカテゴリ登録・register_block_type）
-├── assets/
-│   ├── js/
-│   │   ├── tsumiki-shapes.js # 形・色・SVG描画・お手本プリセット定義
-│   │   └── frontend.js       # 公開ページのクリック演出・崩落ギミック
-│   └── css/
-│       ├── style.css         # 共通スタイル（テーマ・崩落アニメ）
-│       └── editor.css        # エディタ専用スタイル
-└── blocks/
-    ├── stage/               # 親ブロック（InnerBlocks + replaceInnerBlocks）
-    ├── row/                 # 横並びコンテナ（orientation: 'horizontal'）
-    └── piece/               # 子ブロック（BlockControls + InspectorControls）
+├── package.json                  # workspaces + wpPlugin 設定（@wordpress/build）
+├── tsumiki-blocks.php            # build/build.php 読み込み＋register_block_type
+├── packages/
+│   ├── editor/                   # @tsumiki-blocks/editor（TypeScript / JSX / SCSS）
+│   │   └── src/
+│   │       ├── index.ts          # ブロック登録エントリーポイント
+│   │       ├── shapes.tsx        # 形・色・SVG描画・2Dグリッド配置ロジック
+│   │       ├── blocks/
+│   │       │   ├── stage.tsx     # 積み木ステージ（見えない2Dグリッド）
+│   │       │   └── piece.tsx     # 積み木ピース（ドラッグ＆支え判定）
+│   │       ├── style.scss        # 共通スタイル（RTL自動生成）
+│   │       └── editor.scss       # エディタ専用スタイル
+│   └── frontend/                 # @tsumiki-blocks/frontend（TypeScript）
+│       └── src/index.ts          # 公開ページの揺れ＆崩落ギミック
+├── blocks/
+│   ├── stage/block.json          # apiVersion 3 ブロック定義
+│   └── piece/block.json          # apiVersion 3 ブロック定義
+└── demo/sample-content.html      # WordPress Playground 用8作品ギャラリー
 ```
 
 ### 改造アイデア（勉強会・ハンズオン向け）
-1. **新しい形を増やしてみよう**：`assets/js/tsumiki-shapes.js` の `SHAPES` 配列と `buildShapeElements()` に「星型」や「台形」を追加してみてください。
-2. **オリジナルのお手本を作ろう**：`assets/js/tsumiki-shapes.js` の `PRESETS` に「ロボット」や「電車」のテンプレートを追加してみましょう。
-3. **効果音を付けてみよう**：`assets/js/frontend.js` に Web Audio API を少し足すと、積み木をクリックしたときに「コンッ」と木の音を鳴らせます！
+1. **新しい形を増やしてみよう**：`packages/editor/src/shapes.tsx` の `SHAPES` 配列と `buildShapeElements()` に「星型」や「台形」を追加してみてください。
+2. **オリジナルのお手本を作ろう**：`packages/editor/src/shapes.tsx` の `PRESETS` に「くじら」や「ロケット」のテンプレートを追加してみましょう。
+3. **効果音を付けてみよう**：`packages/frontend/src/index.ts` に Web Audio API を少し足すと、積み木をクリックしたときに「コンッ」と木の音を鳴らせます！

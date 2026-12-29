@@ -37,8 +37,8 @@
 		"tsumiki-blocks/gridCols": "gridCols",
 		"tsumiki-blocks/gridRows": "gridRows"
 	},
-	"editorScript": "tsumiki-blocks-stage-editor",
-	"editorStyle": "tsumiki-blocks-editor-style",
-	"style": "tsumiki-blocks-style",
+	"editorScript": "tsumiki-blocks-editor",
+	"editorStyle": "tsumiki-blocks-editor-only",
+	"style": "tsumiki-blocks-editor",
 	"viewScript": "tsumiki-blocks-frontend"
 }

@@ -40,8 +40,8 @@
 		"tsumiki-blocks/gridCols",
 		"tsumiki-blocks/gridRows"
 	],
-	"editorScript": "tsumiki-blocks-piece-editor",
-	"editorStyle": "tsumiki-blocks-editor-style",
-	"style": "tsumiki-blocks-style",
+	"editorScript": "tsumiki-blocks-editor",
+	"editorStyle": "tsumiki-blocks-editor-only",
+	"style": "tsumiki-blocks-editor",
 	"viewScript": "tsumiki-blocks-frontend"
 }

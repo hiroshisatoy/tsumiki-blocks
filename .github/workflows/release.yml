@@ -7,16 +7,16 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'リリースタグ名（例: v1.0.0）'
+        description: 'リリースタグ名（例: v1.1.0）'
         required: true
-        default: 'v1.0.0'
+        default: 'v1.1.0'
 
 permissions:
   contents: write
 
 jobs:
   build-and-release:
-    name: Validate, Build ZIP & Publish Release
+    name: Build with @wordpress/build & Publish Release
     runs-on: ubuntu-latest
 
     steps:
@@ -32,14 +32,18 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: 'npm'
 
-      - name: Lint PHP, JS, and block.json
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build plugin with @wordpress/build
+        run: npm run build
+
+      - name: Validate PHP and JSON files
         run: |
           php -l tsumiki-blocks.php
-          node --check assets/js/tsumiki-shapes.js
-          node --check assets/js/frontend.js
-          node --check blocks/stage/index.js
-          node --check blocks/piece/index.js
+          php -l build/build.php
           node -e "
             const fs = require('fs');
             for (const dir of ['stage', 'piece']) {
@@ -56,7 +60,7 @@ jobs:
       - name: Build distributable plugin ZIP
         run: |
           mkdir -p dist/tsumiki-blocks
-          cp -r tsumiki-blocks.php readme.txt README.md assets blocks demo dist/tsumiki-blocks/
+          cp -r tsumiki-blocks.php readme.txt README.md build blocks demo dist/tsumiki-blocks/
           cd dist
           zip -r ../tsumiki-blocks.zip tsumiki-blocks -x '*.DS_Store'
           cd ..
