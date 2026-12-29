@@ -8,10 +8,6 @@
 	flex-shrink: 0;
 }
 
-.editor-styles-wrapper .tsumiki-stage__canvas.is-placing {
-	cursor: crosshair;
-}
-
 /* ステージ内の積み木ピースをグリッド座標で正確に絶対配置する */
 .editor-styles-wrapper .tsumiki-stage__canvas > .tsumiki-piece,
 .editor-styles-wrapper .tsumiki-stage__canvas > .block-editor-block-list__block.tsumiki-piece,
@@ -30,26 +26,163 @@
 	opacity: 0.92;
 }
 
-/* 移動先の着地プレビュー枠（見えないグリッドのスナップ先をうっすら表示） */
-.tsumiki-stage__ghost {
-	position: absolute;
-	box-sizing: border-box;
-	border: 2px dashed rgba(56, 88, 233, 0.65);
-	background: rgba(56, 88, 233, 0.12);
-	border-radius: 6px;
-	pointer-events: none;
-	z-index: 10;
-	transition: left 0.08s ease-out, bottom 0.08s ease-out;
-}
-
-.tsumiki-stage__preview-badge {
-	font-size: 12px;
-	color: #5c4630;
+/* 配置モード・移動モードの上部ガイドバナー */
+.tsumiki-stage__mode-banner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 8px 14px;
+	margin: -12px 0 12px;
+	border-radius: 10px;
+	background: #eef3ff;
+	border: 1.5px solid #3858e9;
+	color: #1e293b;
+	font-size: 12.5px;
 	font-weight: 600;
+	position: relative;
+	z-index: 40;
 }
 
-.tsumiki-stage--theme-grid-mat .tsumiki-stage__preview-badge {
-	color: #e6f1f8;
+/* 配置モード・移動モード中の透明オーバーレイ（既存ブロックの上も確実にクリック可能） */
+.tsumiki-stage__overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 30;
+	cursor: crosshair;
+	background: rgba(56, 88, 233, 0.04);
+	border: 2px dashed rgba(56, 88, 233, 0.45);
+	border-radius: 8px;
+	box-sizing: border-box;
+}
+
+/* 実物SVGの半透明配置プレビュー */
+.tsumiki-stage__ghost-piece {
+	position: absolute;
+	pointer-events: none;
+	opacity: 0.78;
+	outline: 2.5px dashed #3858e9;
+	outline-offset: 2px;
+	border-radius: 6px;
+	transition: left 0.07s ease-out, bottom 0.07s ease-out;
+	filter: drop-shadow(0 6px 12px rgba(56, 88, 233, 0.28));
+}
+
+.tsumiki-stage__ghost-tag {
+	position: absolute;
+	left: 50%;
+	top: -26px;
+	transform: translateX(-50%);
+	white-space: nowrap;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #3858e9;
+	color: #ffffff;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1.5;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+/* エディタ専用：ステージ下の積み木トレイ */
+.tsumiki-stage__tray {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 12px 16px;
+	margin: 0 -24px;
+	background: rgba(255, 255, 255, 0.88);
+	backdrop-filter: blur(6px);
+	border-top: 1px solid rgba(0, 0, 0, 0.08);
+	position: relative;
+	z-index: 3;
+}
+
+.tsumiki-stage__tray-top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.tsumiki-stage__tray-label {
+	font-size: 12px;
+	font-weight: 700;
+	color: #4a3520;
+}
+
+.tsumiki-stage__tray-shapes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.tsumiki-tray-shape {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-width: 58px;
+	padding: 5px 6px;
+	border-radius: 8px;
+	border: 1.5px solid #d6c5ae;
+	background: #fffcf7;
+	color: #3d2c1c;
+	cursor: pointer;
+	transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.tsumiki-tray-shape:hover {
+	border-color: #3858e9;
+	background: #f4f7ff;
+	transform: translateY(-1px);
+}
+
+.tsumiki-tray-shape.is-active {
+	border-color: #3858e9;
+	background: #3858e9;
+	color: #ffffff;
+	box-shadow: 0 3px 10px rgba(56, 88, 233, 0.32);
+}
+
+.tsumiki-tray-shape__icon {
+	font-size: 16px;
+	line-height: 1.1;
+}
+
+.tsumiki-tray-shape__name {
+	font-size: 10px;
+	line-height: 1.25;
+	margin-top: 2px;
+}
+
+.tsumiki-stage__tray-colors {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.tsumiki-tray-color {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	border: 2px solid rgba(0, 0, 0, 0.18);
+	cursor: pointer;
+	padding: 0;
+	transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.tsumiki-tray-color:hover {
+	transform: scale(1.14);
+}
+
+.tsumiki-tray-color.is-active {
+	border-color: #ffffff;
+	box-shadow: 0 0 0 2.5px #3858e9;
+	transform: scale(1.12);
 }
 
 /* サイドバー：形の選択グリッド */
