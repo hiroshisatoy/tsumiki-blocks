@@ -5,7 +5,7 @@
 	"version": "1.0.0",
 	"title": "積み木ピース",
 	"category": "tsumiki-blocks",
-	"description": "立方体・直方体（横/縦）・三角・円柱・半円・アーチなど、形と色を選べる積み木ブロックです。",
+	"description": "立方体・直方体（横/縦）・三角・円柱・半円・アーチなど、見えないグリッド上に配置して重ねられる積み木ブロックです。",
 	"keywords": [ "積み木", "ピース", "ブロック", "tsumiki", "piece", "木" ],
 	"supports": {
 		"html": false
@@ -26,8 +26,20 @@
 		"label": {
 			"type": "string",
 			"default": ""
+		},
+		"gridX": {
+			"type": "number",
+			"default": 0
+		},
+		"gridY": {
+			"type": "number",
+			"default": 0
 		}
 	},
+	"usesContext": [
+		"tsumiki-blocks/gridCols",
+		"tsumiki-blocks/gridRows"
+	],
 	"editorScript": "tsumiki-blocks-piece-editor",
 	"editorStyle": "tsumiki-blocks-editor-style",
 	"style": "tsumiki-blocks-style",

@@ -32,23 +32,19 @@
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.tsumiki-stage__canvas {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: flex-end;
-	min-height: 120px;
+.tsumiki-stage__viewport {
+	width: 100%;
 	overflow-x: auto;
 	position: relative;
 	z-index: 2;
 }
 
-.tsumiki-stage--align-left .tsumiki-stage__canvas {
-	align-items: flex-start;
-}
-
-.tsumiki-stage--align-right .tsumiki-stage__canvas {
-	align-items: flex-end;
+/* 見えない2Dグリッドキャンバス */
+.tsumiki-stage__canvas {
+	position: relative;
+	margin: 0 auto;
+	flex-shrink: 0;
+	box-sizing: border-box;
 }
 
 /* 床（テーブル天板） */
@@ -65,7 +61,10 @@
 /* コントロールバー（崩すボタンなど） */
 .tsumiki-stage__controls {
 	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
 	justify-content: center;
+	gap: 10px;
 	padding: 12px 16px;
 	margin: 0 -24px;
 	background: rgba(255, 255, 255, 0.65);
@@ -135,7 +134,7 @@
 	background-image:
 		linear-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px),
 		linear-gradient(90deg, rgba(255, 255, 255, 0.11) 1px, transparent 1px);
-	background-size: 24px 24px;
+	background-size: 28px 28px;
 	border: 1px solid #163952;
 }
 
@@ -160,22 +159,7 @@
 }
 
 /* ==========================================================================
-   3. 積み木の段 (tsumiki-blocks/row)
-   ========================================================================== */
-.tsumiki-row {
-	display: flex;
-	flex-direction: row;
-	flex-wrap: nowrap;
-	align-items: flex-end;
-	justify-content: center;
-	width: 100%;
-	line-height: 0;
-	margin: 0;
-	padding: 0;
-}
-
-/* ==========================================================================
-   4. 積み木ピース (tsumiki-blocks/piece)
+   3. 積み木ピース (tsumiki-blocks/piece)
    ========================================================================== */
 .tsumiki-piece {
 	display: inline-flex;
@@ -189,8 +173,14 @@
 	transform-origin: center bottom;
 	transition:
 		transform 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+		left 0.16s ease-out,
+		bottom 0.16s ease-out,
 		filter 0.2s ease;
-	will-change: transform;
+	will-change: transform, left, bottom;
+}
+
+.tsumiki-stage__canvas .tsumiki-piece {
+	position: absolute;
 }
 
 .tsumiki-piece__svg {

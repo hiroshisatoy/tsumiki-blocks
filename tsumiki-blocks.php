@@ -84,21 +84,7 @@ function tsumiki_blocks_register_blocks() {
 			'wp-element',
 			'wp-block-editor',
 			'wp-components',
-			'wp-i18n',
-			'tsumiki-blocks-shapes',
-		),
-		TSUMIKI_BLOCKS_VERSION,
-		true
-	);
-
-	wp_register_script(
-		'tsumiki-blocks-row-editor',
-		TSUMIKI_BLOCKS_URL . 'blocks/row/index.js',
-		array(
-			'wp-blocks',
-			'wp-element',
-			'wp-block-editor',
-			'wp-components',
+			'wp-data',
 			'wp-i18n',
 			'tsumiki-blocks-shapes',
 		),
@@ -134,7 +120,6 @@ function tsumiki_blocks_register_blocks() {
 	// 6. block.json を読み込んで各ブロックを登録
 	$block_dirs = array(
 		TSUMIKI_BLOCKS_DIR . 'blocks/stage',
-		TSUMIKI_BLOCKS_DIR . 'blocks/row',
 		TSUMIKI_BLOCKS_DIR . 'blocks/piece',
 	);
 

@@ -44,9 +44,11 @@
 	];
 
 	/**
-	 * 積み木の基尺（1ユニットあたりの固定サイズ px）
+	 * 積み木の基尺（1ユニットあたりの固定サイズ px）とデフォルトグリッドサイズ
 	 */
 	var BASE_UNIT_PX = 56;
+	var DEFAULT_GRID_COLS = 10;
+	var DEFAULT_GRID_ROWS = 6;
 
 	/**
 	 * 質感（テクスチャ）プリセット
@@ -70,315 +72,127 @@
 	];
 
 	/**
-	 * ワンクリックで配置できるお手本テンプレート集
-	 * [ blockName, attributes, innerBlocks ] の配列（InnerBlocks のテンプレート形式）
+	 * ワンクリックで配置できるお手本テンプレート集（見えない2Dグリッド座標: gridX, gridY）
+	 * gridX: 左からのマス番号（0〜）
+	 * gridY: 床からの高さマス番号（0が床）
 	 */
 	var PRESETS = {
 		house: {
 			label: '🏠 おうち',
 			description: '三角屋根とアーチ門の定番おうち',
 			template: [
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'triangle', color: '#E2554B' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#F3DFC1' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#5AC2DC', texture: 'acrylic', label: '窓' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'arch', color: '#E8B87D' } ],
-					],
-				],
+				[ 'tsumiki-blocks/piece', { shape: 'arch', color: '#E8B87D', gridX: 4, gridY: 0 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'square', color: '#F3DFC1', gridX: 4, gridY: 1 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'square', color: '#5AC2DC', texture: 'acrylic', label: '窓', gridX: 5, gridY: 1 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'triangle', color: '#E2554B', gridX: 4, gridY: 2 } ],
 			],
 		},
 		castle: {
 			label: '🏰 おしろ',
 			description: '塔とアーチ門がある豪華なお城',
 			template: [
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'right-triangle-left', color: '#3D84C6' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'triangle', color: '#E2554B' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'right-triangle-right', color: '#3D84C6' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#F3DFC1' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'semicircle', color: '#F2C94C' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#F3DFC1' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#E8B87D' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#E8B87D' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#F3DFC1' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'arch', color: '#E8B87D' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#F3DFC1' } ],
-					],
-				],
+				[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#F3DFC1', gridX: 3, gridY: 0 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'arch', color: '#E8B87D', gridX: 4, gridY: 0 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#F3DFC1', gridX: 6, gridY: 0 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#E8B87D', gridX: 3, gridY: 2 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#E8B87D', gridX: 5, gridY: 2 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'square', color: '#F3DFC1', gridX: 3, gridY: 3 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'semicircle', color: '#F2C94C', gridX: 4, gridY: 3 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'square', color: '#F3DFC1', gridX: 6, gridY: 3 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'right-triangle-left', color: '#3D84C6', gridX: 3, gridY: 4 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'triangle', color: '#E2554B', gridX: 4, gridY: 4 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'right-triangle-right', color: '#3D84C6', gridX: 6, gridY: 4 } ],
 			],
 		},
 		bridge: {
 			label: '🌉 アーチ橋',
 			description: 'スロープとアーチで組んだきれいな橋',
 			template: [
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 56 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#F2C94C' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#E2554B' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'right-triangle-left', color: '#4EA865' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#E8B87D' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'right-triangle-right', color: '#4EA865' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#3D84C6' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'arch', color: '#F3DFC1' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#3D84C6' } ],
-					],
-				],
+				[ 'tsumiki-blocks/piece', { shape: 'square', color: '#3D84C6', gridX: 3, gridY: 0 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'arch', color: '#F3DFC1', gridX: 4, gridY: 0 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'square', color: '#3D84C6', gridX: 6, gridY: 0 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'right-triangle-left', color: '#4EA865', gridX: 3, gridY: 1 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#E8B87D', gridX: 4, gridY: 1 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'right-triangle-right', color: '#4EA865', gridX: 6, gridY: 1 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#F2C94C', gridX: 4, gridY: 2 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#E2554B', gridX: 5, gridY: 2 } ],
 			],
 		},
 		tower: {
 			label: '🗼 カラフルタワー',
 			description: 'いろんな形を高く積み上げたバランスタワー',
 			template: [
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#F2C94C' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'triangle', color: '#EB7EA6' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#5AC2DC', label: 'W' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#8E6CC4', label: 'P' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'long-bar', color: '#F28D35' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#4EA865' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'arch', color: '#E2554B' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#4EA865' } ],
-					],
-				],
+				[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#4EA865', gridX: 3, gridY: 0 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'arch', color: '#E2554B', gridX: 4, gridY: 0 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#4EA865', gridX: 6, gridY: 0 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'long-bar', color: '#F28D35', gridX: 3, gridY: 2 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'square', color: '#5AC2DC', label: 'W', gridX: 4, gridY: 3 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'square', color: '#8E6CC4', label: 'P', gridX: 5, gridY: 3 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'triangle', color: '#EB7EA6', gridX: 4, gridY: 4 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#F2C94C', gridX: 4, gridY: 5 } ],
 			],
 		},
 		robot: {
 			label: '🤖 積み木ロボット',
 			description: 'ドーム頭とクリアパーツが可愛いロボット',
 			template: [
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'semicircle', color: '#F2C94C' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#5AC2DC', texture: 'acrylic', label: '◉' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#5AC2DC', texture: 'acrylic', label: '◉' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#3D84C6' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#E2554B', label: '★' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#3D84C6' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 56 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#8D99AE' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#8D99AE' } ],
-					],
-				],
+				[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#8D99AE', gridX: 3, gridY: 0 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'rect-v', color: '#8D99AE', gridX: 6, gridY: 0 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#3D84C6', gridX: 3, gridY: 2 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#3D84C6', gridX: 5, gridY: 2 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'square', color: '#E2554B', label: '★', gridX: 4, gridY: 3 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'square', color: '#E2554B', label: '★', gridX: 5, gridY: 3 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'square', color: '#5AC2DC', texture: 'acrylic', label: '◉', gridX: 4, gridY: 4 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'square', color: '#5AC2DC', texture: 'acrylic', label: '◉', gridX: 5, gridY: 4 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'semicircle', color: '#F2C94C', gridX: 4, gridY: 5 } ],
 			],
 		},
 		train: {
 			label: '🚂 きかんしゃ',
 			description: '円柱の車輪で走るカラフルな機関車',
 			template: [
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0, offsetX: -56 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#F3DFC1', texture: 'pastel' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 56 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#8D99AE' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#5AC2DC', texture: 'acrylic', label: '窓' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'right-triangle-left', color: '#F2C94C' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'long-bar', color: '#E2554B' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 28 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#9C6B49' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#9C6B49' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#9C6B49' } ],
-					],
-				],
+				[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#9C6B49', gridX: 3, gridY: 0 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#9C6B49', gridX: 5, gridY: 0 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#9C6B49', gridX: 6, gridY: 0 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'right-triangle-left', color: '#F2C94C', gridX: 3, gridY: 1 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'long-bar', color: '#E2554B', gridX: 4, gridY: 1 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'square', color: '#8D99AE', gridX: 4, gridY: 2 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'square', color: '#5AC2DC', texture: 'acrylic', label: '窓', gridX: 6, gridY: 2 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#F3DFC1', texture: 'pastel', gridX: 4, gridY: 3 } ],
 			],
 		},
 		torii: {
 			label: '⛩️ 鳥居',
 			description: '長い柱を活かした和風の鳥居',
 			template: [
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'long-bar', color: '#E2554B' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#E2554B' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 56 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'long-pillar', color: '#E2554B' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'long-pillar', color: '#E2554B' } ],
-					],
-				],
+				[ 'tsumiki-blocks/piece', { shape: 'long-pillar', color: '#E2554B', gridX: 3, gridY: 0 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'long-pillar', color: '#E2554B', gridX: 6, gridY: 0 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#E2554B', gridX: 3, gridY: 3 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#E2554B', gridX: 5, gridY: 3 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'long-bar', color: '#E2554B', gridX: 3, gridY: 4 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'square', color: '#E2554B', gridX: 6, gridY: 4 } ],
 			],
 		},
 		tree: {
 			label: '🎄 クリスマスツリー',
 			description: '三角とスロープで作るツリーの積み木',
 			template: [
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#F2C94C', label: '★' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'triangle', color: '#4EA865' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'right-triangle-left', color: '#4EA865' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#4EA865', label: '●' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'right-triangle-right', color: '#4EA865' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'right-triangle-left', color: '#4EA865' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#4EA865', label: '✦' } ],
-						[ 'tsumiki-blocks/piece', { shape: 'right-triangle-right', color: '#4EA865' } ],
-					],
-				],
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 0 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#9C6B49' } ],
-					],
-				],
+				[ 'tsumiki-blocks/piece', { shape: 'square', color: '#9C6B49', gridX: 4, gridY: 0 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'square', color: '#9C6B49', gridX: 5, gridY: 0 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#4EA865', label: '✦', gridX: 3, gridY: 1 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#4EA865', label: '✦', gridX: 5, gridY: 1 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'right-triangle-left', color: '#4EA865', gridX: 3, gridY: 2 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'rect-h', color: '#4EA865', label: '●', gridX: 4, gridY: 2 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'right-triangle-right', color: '#4EA865', gridX: 6, gridY: 2 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'triangle', color: '#4EA865', gridX: 4, gridY: 3 } ],
+				[ 'tsumiki-blocks/piece', { shape: 'circle', color: '#F2C94C', label: '★', gridX: 4, gridY: 4 } ],
 			],
 		},
 		empty: {
 			label: '🧹 まっさらから作る',
 			description: '立方体1個から自由に積み始めます',
 			template: [
-				[
-					'tsumiki-blocks/row',
-					{ justify: 'center', gap: 2 },
-					[
-						[ 'tsumiki-blocks/piece', { shape: 'square', color: '#E8B87D' } ],
-					],
-				],
+				[ 'tsumiki-blocks/piece', { shape: 'square', color: '#E8B87D', gridX: 4, gridY: 0 } ],
 			],
 		},
 	};
@@ -959,8 +773,159 @@
 		);
 	}
 
+	/**
+	 * 2Dグリッド配置ロジック
+	 * - 見えないグリッド (cols x rows, 1マス = BASE_UNIT_PX) に沿って配置
+	 * - 下にブロックが1マスでもあれば上に重ねられる（空中に浮く位置は支えのある高さへ自動着地）
+	 */
+	function rectsOverlap( ax, ay, aw, ah, bx, by, bw, bh ) {
+		return ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by;
+	}
+
+	function hasCollision( others, x, y, w, h ) {
+		for ( var i = 0; i < others.length; i++ ) {
+			var o = others[ i ];
+			if ( rectsOverlap( x, y, w, h, o.x, o.y, o.w, o.h ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * (x, y) の位置に幅 w の積み木を支えるものがあるか判定します。
+	 * - y === 0（床）なら常に true
+	 * - そうでなければ、ちょうど下面 (o.y + o.h === y) に接し、横幅が1マスでも重なる他ブロックがあれば true
+	 */
+	function hasSupport( others, x, y, w ) {
+		if ( y <= 0 ) {
+			return true;
+		}
+		for ( var i = 0; i < others.length; i++ ) {
+			var o = others[ i ];
+			if ( o.y + o.h === y && x < o.x + o.w && x + w > o.x ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	function canPlaceAt( others, x, y, w, h, cols, rows ) {
+		if ( x < 0 || y < 0 || x + w > cols || y + h > rows ) {
+			return false;
+		}
+		if ( hasCollision( others, x, y, w, h ) ) {
+			return false;
+		}
+		return hasSupport( others, x, y, w );
+	}
+
+	/**
+	 * 希望グリッド座標 (targetX, targetY) に対し、ルールを満たす着地先 { x, y } を解決します。
+	 * - 空いている空中を指定した場合: 下方向に探して最初に支えがある高さ（床または他ブロックの上）に着地
+	 * - 既存ブロックと重なる位置を指定した場合: 上方向に探して最初に重ならず支えがある高さに重ねる
+	 * - どうしても置けない場合は null を返す
+	 */
+	function resolvePlacement( others, targetX, targetY, w, h, cols, rows ) {
+		var x = Math.max( 0, Math.min( cols - w, Math.round( targetX ) ) );
+		var ty = Math.max( 0, Math.min( rows - h, Math.round( targetY ) ) );
+
+		if ( ! hasCollision( others, x, ty, w, h ) ) {
+			// 空きスペースなら、下に支えがある高さまで落とす
+			for ( var yDown = ty; yDown >= 0; yDown-- ) {
+				if ( hasCollision( others, x, yDown, w, h ) ) {
+					break;
+				}
+				if ( hasSupport( others, x, yDown, w ) ) {
+					return { x: x, y: yDown };
+				}
+			}
+		}
+
+		// 既存ブロックにぶつかる場合、その上方向に積める位置を探す
+		for ( var yUp = ty; yUp <= rows - h; yUp++ ) {
+			if ( canPlaceAt( others, x, yUp, w, h, cols, rows ) ) {
+				return { x: x, y: yUp };
+			}
+		}
+
+		// 念のため下方向全体も探す
+		for ( var yAlt = ty - 1; yAlt >= 0; yAlt-- ) {
+			if ( canPlaceAt( others, x, yAlt, w, h, cols, rows ) ) {
+				return { x: x, y: yAlt };
+			}
+		}
+
+		return null;
+	}
+
+	/**
+	 * 新しい積み木を追加するときの空き位置をステージ中央付近から探します。
+	 */
+	function findNextOpenSpot( others, w, h, cols, rows ) {
+		var center = Math.floor( ( cols - w ) / 2 );
+		var xOrder = [ center ];
+		for ( var d = 1; d < cols; d++ ) {
+			if ( center + d <= cols - w ) {
+				xOrder.push( center + d );
+			}
+			if ( center - d >= 0 ) {
+				xOrder.push( center - d );
+			}
+		}
+		// まず床（y=0）で空いている場所を優先
+		for ( var i = 0; i < xOrder.length; i++ ) {
+			if ( canPlaceAt( others, xOrder[ i ], 0, w, h, cols, rows ) ) {
+				return { x: xOrder[ i ], y: 0 };
+			}
+		}
+		// 床がいっぱいなら中央付近から上に積める場所を探す
+		for ( var j = 0; j < xOrder.length; j++ ) {
+			var res = resolvePlacement( others, xOrder[ j ], 0, w, h, cols, rows );
+			if ( res ) {
+				return res;
+			}
+		}
+		return { x: 0, y: 0 };
+	}
+
+	/**
+	 * ブロックが移動・削除されたあと、下に支えがなくなった浮遊ブロックを自然な高さまで落とします。
+	 * @param {Array<{id:string,x:number,y:number,w:number,h:number}>} items
+	 * @return {Object} clientId -> { x, y } の変更マップ（変更があったもののみ）
+	 */
+	function settleAllPieces( items, cols, rows ) {
+		var sorted = items.slice().sort( function ( a, b ) {
+			return a.y - b.y || a.x - b.x;
+		} );
+		var placed = [];
+		var updates = {};
+
+		for ( var i = 0; i < sorted.length; i++ ) {
+			var item = sorted[ i ];
+			var nextX = Math.max( 0, Math.min( cols - item.w, item.x ) );
+			var nextY = Math.max( 0, Math.min( rows - item.h, item.y ) );
+
+			if ( ! canPlaceAt( placed, nextX, nextY, item.w, item.h, cols, rows ) ) {
+				var resolved = resolvePlacement( placed, nextX, nextY, item.w, item.h, cols, rows );
+				if ( resolved ) {
+					nextX = resolved.x;
+					nextY = resolved.y;
+				}
+			}
+
+			placed.push( { id: item.id, x: nextX, y: nextY, w: item.w, h: item.h } );
+			if ( nextX !== item.x || nextY !== item.y ) {
+				updates[ item.id ] = { gridX: nextX, gridY: nextY };
+			}
+		}
+		return updates;
+	}
+
 	window.TsumikiBlocksLib = {
 		BASE_UNIT_PX: BASE_UNIT_PX,
+		DEFAULT_GRID_COLS: DEFAULT_GRID_COLS,
+		DEFAULT_GRID_ROWS: DEFAULT_GRID_ROWS,
 		SHAPES: SHAPES,
 		PALETTE: PALETTE,
 		TEXTURES: TEXTURES,
@@ -969,5 +934,10 @@
 		getShapeMeta: getShapeMeta,
 		renderTsumikiSvg: renderTsumikiSvg,
 		renderBlockIcon: renderBlockIcon,
+		hasSupport: hasSupport,
+		canPlaceAt: canPlaceAt,
+		resolvePlacement: resolvePlacement,
+		findNextOpenSpot: findNextOpenSpot,
+		settleAllPieces: settleAllPieces,
 	};
 } )( window );

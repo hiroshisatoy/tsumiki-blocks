@@ -39,11 +39,10 @@ jobs:
           node --check assets/js/tsumiki-shapes.js
           node --check assets/js/frontend.js
           node --check blocks/stage/index.js
-          node --check blocks/row/index.js
           node --check blocks/piece/index.js
           node -e "
             const fs = require('fs');
-            for (const dir of ['stage', 'row', 'piece']) {
+            for (const dir of ['stage', 'piece']) {
               const json = JSON.parse(fs.readFileSync('blocks/' + dir + '/block.json', 'utf8'));
               if (!json.name || !json.apiVersion) {
                 throw new Error('Invalid block.json in ' + dir);

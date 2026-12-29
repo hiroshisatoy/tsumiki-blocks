@@ -1,41 +1,55 @@
 /**
  * Tsumiki Blocks - ブロックエディタ専用スタイル
- *
- * Gutenbergエディタではブロック間に自動マージンが入るため、
- * 積み木ステージ内ではぴったり積み重なるようにリセットします。
  */
 
-/* ステージ内の段やピースのデフォルトマージンを打ち消す */
-.editor-styles-wrapper .tsumiki-stage__canvas > .block-editor-block-list__block,
-.editor-styles-wrapper .tsumiki-stage__canvas > .wp-block,
-.editor-styles-wrapper .tsumiki-row > .block-editor-block-list__block,
-.editor-styles-wrapper .tsumiki-row > .wp-block {
-	margin-top: 0 !important;
-	margin-bottom: 0 !important;
+.tsumiki-stage__canvas-wrap {
+	position: relative;
+	margin: 0 auto;
+	flex-shrink: 0;
 }
 
-.editor-styles-wrapper .tsumiki-row {
-	min-height: 44px;
-	padding: 2px 4px;
-	border-radius: 6px;
-	transition: outline-color 0.15s ease;
+.editor-styles-wrapper .tsumiki-stage__canvas.is-placing {
+	cursor: crosshair;
 }
 
-.editor-styles-wrapper .tsumiki-row:hover {
-	outline: 1px dashed rgba(120, 90, 50, 0.35);
-}
-
-.editor-styles-wrapper .tsumiki-piece {
+/* ステージ内の積み木ピースをグリッド座標で正確に絶対配置する */
+.editor-styles-wrapper .tsumiki-stage__canvas > .tsumiki-piece,
+.editor-styles-wrapper .tsumiki-stage__canvas > .block-editor-block-list__block.tsumiki-piece,
+.editor-styles-wrapper .tsumiki-stage__canvas > .wp-block.tsumiki-piece {
+	position: absolute !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	width: fit-content !important;
 	flex: 0 0 auto;
-	width: fit-content;
-	margin-left: 0 !important;
-	margin-right: 0 !important;
+	cursor: grab;
+}
+
+.editor-styles-wrapper .tsumiki-stage__canvas > .tsumiki-piece.is-dragging {
+	cursor: grabbing;
+	z-index: 20;
+	opacity: 0.92;
+}
+
+/* 移動先の着地プレビュー枠（見えないグリッドのスナップ先をうっすら表示） */
+.tsumiki-stage__ghost {
+	position: absolute;
+	box-sizing: border-box;
+	border: 2px dashed rgba(56, 88, 233, 0.65);
+	background: rgba(56, 88, 233, 0.12);
+	border-radius: 6px;
+	pointer-events: none;
+	z-index: 10;
+	transition: left 0.08s ease-out, bottom 0.08s ease-out;
 }
 
 .tsumiki-stage__preview-badge {
 	font-size: 12px;
 	color: #5c4630;
 	font-weight: 600;
+}
+
+.tsumiki-stage--theme-grid-mat .tsumiki-stage__preview-badge {
+	color: #e6f1f8;
 }
 
 /* サイドバー：形の選択グリッド */
@@ -64,22 +78,6 @@
 .tsumiki-editor-shape-btn__label {
 	font-size: 10px;
 	line-height: 1.2;
-}
-
-/* サイドバー：サイズ＆回転ボタングループ */
-.tsumiki-editor-field-label {
-	font-size: 11px;
-	font-weight: 600;
-	text-transform: uppercase;
-	margin: 8px 0 6px;
-	color: #1e1e1e;
-}
-
-.tsumiki-editor-size-group {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 4px;
-	margin-bottom: 14px;
 }
 
 /* サイドバー：お手本プリセット一覧 */

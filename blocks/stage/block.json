@@ -5,7 +5,7 @@
 	"version": "1.0.0",
 	"title": "積み木ステージ",
 	"category": "tsumiki-blocks",
-	"description": "積み木を並べて積み重ねるためのテーブル・プレイマット。お手本テンプレートや「崩す」ボタンも楽しめます。",
+	"description": "見えないグリッドに沿って積み木を自由に並べて積み重ねるステージ。下にブロックが少しでもあれば上に重ねられます。",
 	"keywords": [ "積み木", "つみき", "tsumiki", "blocks", "おもちゃ", "遊び" ],
 	"supports": {
 		"html": false,
@@ -16,13 +16,13 @@
 			"type": "string",
 			"default": "wood-table"
 		},
-		"alignment": {
-			"type": "string",
-			"default": "center"
-		},
-		"rowGap": {
+		"gridCols": {
 			"type": "number",
-			"default": 0
+			"default": 10
+		},
+		"gridRows": {
+			"type": "number",
+			"default": 6
 		},
 		"showCollapseButton": {
 			"type": "boolean",
@@ -32,6 +32,10 @@
 			"type": "string",
 			"default": ""
 		}
+	},
+	"providesContext": {
+		"tsumiki-blocks/gridCols": "gridCols",
+		"tsumiki-blocks/gridRows": "gridRows"
 	},
 	"editorScript": "tsumiki-blocks-stage-editor",
 	"editorStyle": "tsumiki-blocks-editor-style",
